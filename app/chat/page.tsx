@@ -252,11 +252,11 @@ export default function ChatPage() {
                 }
               }}
               placeholder="Ask me anything about testing..."
-              className="flex-1 min-h-[80px] max-h-[200px] resize-none rounded-md border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex-1 min-h-[56px] max-h-[200px] resize-none rounded-md border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isLoading}
-              rows={3}
+              rows={2}
             />
-            <Button type="submit" disabled={isLoading || !input.trim()} className="h-[80px] px-4">
+            <Button type="submit" disabled={isLoading || !input.trim()} className="h-[56px] px-4">
               <Send className="h-5 w-5" />
               <span className="sr-only">Send message</span>
             </Button>
