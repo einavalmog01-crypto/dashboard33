@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-import { EnvironmentProvider } from '@/lib/environment-context' // correct client import
+import { EnvironmentProvider } from '@/lib/environment-context'
 
 export const metadata = {
   title: 'Dashboard',
