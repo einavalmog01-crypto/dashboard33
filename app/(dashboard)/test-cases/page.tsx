@@ -250,7 +250,7 @@ export default function TestCasesPage() {
 
   const openEditSubItemDialog = (subItem: SubItem) => {
     setEditingSubItem(subItem)
-    setAddingSubItemToBranchId(null)
+    setAddingSubItemToFolderId(null)
     setSubItemType(subItem.type)
     setSubItemName(subItem.name)
     setSubItemDescription(subItem.description || "")
