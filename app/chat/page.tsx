@@ -5,7 +5,6 @@ import { useState, useRef, useEffect } from "react";
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -65,14 +64,13 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
   const isEnvConfigured = currentEnvironmentConfig?.isConfigured ?? false;
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isLoading]);
 
   const handleSend = async (message: string) => {
     if (!message.trim()) return;
@@ -233,23 +231,33 @@ export default function ChatPage() {
                 ))}
               </div>
             )}
+            <div ref={bottomRef} />
           </div>
         </ScrollArea>
 
         <div className="border-t border-border p-4">
           <form
             onSubmit={handleSubmit}
-            className="mx-auto flex max-w-3xl gap-3"
+            className="mx-auto flex max-w-3xl gap-3 items-end"
           >
-            <Input
+            <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  if (input.trim() && !isLoading) {
+                    handleSend(input);
+                  }
+                }
+              }}
               placeholder="Ask me anything about testing..."
-              className="flex-1"
+              className="flex-1 min-h-[80px] max-h-[200px] resize-none rounded-md border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isLoading}
+              rows={3}
             />
-            <Button type="submit" disabled={isLoading || !input.trim()}>
-              <Send className="h-4 w-4" />
+            <Button type="submit" disabled={isLoading || !input.trim()} className="h-[80px] px-4">
+              <Send className="h-5 w-5" />
               <span className="sr-only">Send message</span>
             </Button>
           </form>
