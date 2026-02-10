@@ -814,7 +814,7 @@ SELECT TRIM(BAR_CODE) FROM OGW_BARCODE_MAPPING WHERE OGW_ORDER_ID = '{{OGW_ORDER
             </CardHeader>
             <CardContent>
             <Button
-              className="w-full bg-amber-700 text-white hover:bg-amber-800"
+              className="w-full"
               disabled={isRunning || selectedTests.length === 0}
               onClick={runSelected}
             >
@@ -843,31 +843,30 @@ SELECT TRIM(BAR_CODE) FROM OGW_BARCODE_MAPPING WHERE OGW_ORDER_ID = '{{OGW_ORDER
               <Button 
                 onClick={runBasicSanity}
                 disabled={isRunning}
-                className="bg-blue-600 text-white hover:bg-blue-700"
               >
                 {isRunning ? "Running..." : `Run Basic Sanity (${selectedEnv})`}
               </Button>
               <Button 
+                variant="secondary"
                 onClick={() => window.open(`/logs?env=${selectedEnv}`, "_blank")}
-                className="bg-green-600 text-white hover:bg-green-700"
               >
                 View Logs ({selectedEnv})
               </Button>
               <Button 
+                variant="outline"
                 onClick={() => setIsScheduleModalOpen(true)} 
-                className="bg-yellow-500 text-black hover:bg-yellow-600"
               >
                 Schedule Sanity
               </Button>
               <Button 
+                variant="outline"
                 onClick={() => setIsTimelineOpen(true)} 
-                className="bg-pink-500 text-white hover:bg-pink-600"
               >
                 <CalendarClock className="mr-2 h-4 w-4" />
                 Auto Sanity Timeline
               </Button>
               <Button
-                className="bg-purple-600 text-white hover:bg-purple-700"
+                variant="secondary"
                 onClick={() => router.push("/sanity-reports")}
               >
                 Sanity Reports
